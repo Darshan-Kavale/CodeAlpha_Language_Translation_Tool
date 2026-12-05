@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lingua AI | Smart Language Translation</title>
+  <meta name="description" content="Translate text between 10 languages, listen to it, and keep a history.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E🌐%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="logo" href="#home">🌐 Lingua<b>AI</b></a>
+      <nav aria-label="Main">
+        <a href="#home">Home</a><a href="#history">History</a><a href="#about">About</a>
+        <button id="themeBtn" class="icon-btn" aria-label="Toggle dark/light mode">🌙</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="home" class="hero">
+      <h1>Break Language Barriers</h1>
+      <p class="sub">Translate your words into any language.</p>
+
+      <div class="glass panel">
+        <div class="langs">
+          <label class="sr" for="srcLang">Source language</label><select id="srcLang"></select>
+          <button id="swapBtn" class="icon-btn" aria-label="Swap languages">⇄</button>
+          <label class="sr" for="tgtLang">Target language</label><select id="tgtLang"></select>
+        </div>
+        <div class="cols">
+          <div class="box">
+            <label class="sr" for="input">Text to translate</label>
+            <textarea id="input" rows="7" maxlength="2000" placeholder="Type or speak something…"></textarea>
+            <div class="row">
+              <span id="counter" class="muted">0 / 2000</span>
+              <span class="tools">
+                <button id="micBtn" class="icon-btn" aria-label="Speak input">🎤</button>
+                <button id="listenSrc" class="icon-btn" aria-label="Listen to original">🔊</button>
+                <button id="clearIn" class="icon-btn" aria-label="Clear input">✕</button>
+              </span>
+            </div>
+          </div>
+          <div class="box">
+            <div id="output" class="output muted" aria-live="polite">Your translation will appear here.</div>
+            <div class="row">
+              <span id="status" class="muted"></span>
+              <span class="tools">
+                <button id="copyBtn" class="icon-btn" aria-label="Copy translation">📋</button>
+                <button id="listenTgt" class="icon-btn" aria-label="Listen to translation">🔊</button>
+                <button id="clearOut" class="icon-btn" aria-label="Clear result">✕</button>
+              </span>
+            </div>
+          </div>
+        </div>
+        <button id="translateBtn" class="primary"><span class="spin" hidden></span><span id="btnText">Translate</span></button>
+      </div>
+    </section>
+
+    <section id="history">
+      <div class="head"><h2>Recent translations</h2><button id="clearHist" class="ghost">Clear all</button></div>
+      <ul id="histList" class="hist"></ul>
+    </section>
+
+    <section id="langs">
+      <h2>Supported languages</h2>
+      <div id="langGrid" class="grid"></div>
+    </section>
+
+    <section id="about" class="glass about">
+      <h2>About</h2>
+      <p>Lingua AI sends your text to the free MyMemory translation service and shows the result. Long text is split into sentences automatically. History and theme are saved only in your browser.</p>
+      <p class="muted">Machine translation can be imperfect, so double-check anything important.</p>
+    </section>
+  </main>
+
+  <footer class="foot">Lingua AI · Built for the CodeAlpha AI Internship, Task 1 · © <span id="year"></span></footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
